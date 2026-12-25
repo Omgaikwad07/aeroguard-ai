@@ -1,0 +1,698 @@
+{
+  "config": {
+    "property_timezone": "Asia/Kolkata",
+    "simulated_local_date": "2026-12-24",
+    "after_hours_start": "22:00",
+    "after_hours_end": "06:00",
+    "frame_interval_seconds": 15,
+    "loitering_threshold_seconds": 60,
+    "max_continuous_observation_gap_seconds": 20,
+    "telemetry_matching_tolerance_seconds": 2,
+    "restricted_zones": [
+      "RESTRICTED_GATE",
+      "RESTRICTED_STORAGE"
+    ]
+  },
+  "scenarios": [
+    {
+      "scenario_id": "normal_day_patrol",
+      "name": "Normal Day Patrol",
+      "description": "A daytime patrol observes a brief authorized truck visit and a brief person visit. All telemetry values are simulated; zones are explicit metadata, not inferred from GPS.",
+      "telemetry": [
+        {
+          "telemetry_id": 101,
+          "timestamp": "2026-12-24T06:30:00.000Z",
+          "latitude": 18.5601,
+          "longitude": 73.7901,
+          "altitude_m": 30.0,
+          "battery_pct": 95.0,
+          "heading_deg": 90.0,
+          "zone": "MAIN_GATE"
+        },
+        {
+          "telemetry_id": 102,
+          "timestamp": "2026-12-24T06:30:15.000Z",
+          "latitude": 18.5601,
+          "longitude": 73.7901,
+          "altitude_m": 30.0,
+          "battery_pct": 94.8,
+          "heading_deg": 90.0,
+          "zone": "MAIN_GATE"
+        },
+        {
+          "telemetry_id": 103,
+          "timestamp": "2026-12-24T06:30:30.000Z",
+          "latitude": 18.5601,
+          "longitude": 73.7901,
+          "altitude_m": 30.0,
+          "battery_pct": 94.6,
+          "heading_deg": 90.0,
+          "zone": "MAIN_GATE"
+        },
+        {
+          "telemetry_id": 104,
+          "timestamp": "2026-12-24T06:30:45.000Z",
+          "latitude": 18.5601,
+          "longitude": 73.7901,
+          "altitude_m": 30.0,
+          "battery_pct": 94.4,
+          "heading_deg": 90.0,
+          "zone": "MAIN_GATE"
+        },
+        {
+          "telemetry_id": 105,
+          "timestamp": "2026-12-24T06:31:00.000Z",
+          "latitude": 18.5601,
+          "longitude": 73.7901,
+          "altitude_m": 30.0,
+          "battery_pct": 94.2,
+          "heading_deg": 90.0,
+          "zone": "MAIN_GATE"
+        },
+        {
+          "telemetry_id": 106,
+          "timestamp": "2026-12-24T06:31:15.000Z",
+          "latitude": 18.5601,
+          "longitude": 73.7901,
+          "altitude_m": 30.0,
+          "battery_pct": 94.0,
+          "heading_deg": 90.0,
+          "zone": "MAIN_GATE"
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": 1,
+          "timestamp": "2026-12-24T06:30:00.000Z",
+          "source": "PRESET",
+          "description": "Authorized blue truck T001 enters the camera view.",
+          "detections": [
+            {
+              "object_id": "T001",
+              "object_type": "TRUCK",
+              "label": "Authorized blue truck",
+              "action": "ENTER",
+              "authorized": true
+            }
+          ]
+        },
+        {
+          "frame_id": 2,
+          "timestamp": "2026-12-24T06:30:15.000Z",
+          "source": "PRESET",
+          "description": "Authorized blue truck T001 remains visible.",
+          "detections": [
+            {
+              "object_id": "T001",
+              "object_type": "TRUCK",
+              "label": "Authorized blue truck",
+              "action": "PRESENT",
+              "authorized": true
+            }
+          ]
+        },
+        {
+          "frame_id": 3,
+          "timestamp": "2026-12-24T06:30:30.000Z",
+          "source": "PRESET",
+          "description": "Authorized blue truck T001 leaves the camera view.",
+          "detections": [
+            {
+              "object_id": "T001",
+              "object_type": "TRUCK",
+              "label": "Authorized blue truck",
+              "action": "EXIT",
+              "authorized": true
+            }
+          ]
+        },
+        {
+          "frame_id": 4,
+          "timestamp": "2026-12-24T06:30:45.000Z",
+          "source": "PRESET",
+          "description": "Person wearing a gray jacket P001 enters the camera view.",
+          "detections": [
+            {
+              "object_id": "P001",
+              "object_type": "PERSON",
+              "label": "Person wearing a gray jacket",
+              "action": "ENTER",
+              "authorized": null
+            }
+          ]
+        },
+        {
+          "frame_id": 5,
+          "timestamp": "2026-12-24T06:31:00.000Z",
+          "source": "PRESET",
+          "description": "Person wearing a gray jacket P001 remains visible.",
+          "detections": [
+            {
+              "object_id": "P001",
+              "object_type": "PERSON",
+              "label": "Person wearing a gray jacket",
+              "action": "PRESENT",
+              "authorized": null
+            }
+          ]
+        },
+        {
+          "frame_id": 6,
+          "timestamp": "2026-12-24T06:31:15.000Z",
+          "source": "PRESET",
+          "description": "Person wearing a gray jacket P001 leaves the camera view.",
+          "detections": [
+            {
+              "object_id": "P001",
+              "object_type": "PERSON",
+              "label": "Person wearing a gray jacket",
+              "action": "EXIT",
+              "authorized": null
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "frame_count": 6,
+        "raw_detection_count": 6,
+        "event_count": 2,
+        "alert_count": 0,
+        "telemetry_warning_count": 0,
+        "confirmed_entries_by_object": {
+          "T001": 1,
+          "P001": 1
+        },
+        "unmatched_telemetry_frame_ids": [],
+        "alerts": [],
+        "frame_search_checks": [
+          {
+            "object_id": "T001",
+            "expected_frame_ids": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "midnight_loitering_repeat_vehicle",
+      "name": "Midnight Loitering & Repeat Vehicle",
+      "description": "An authorized blue truck makes two visits while one person leaves promptly and another remains visible for 90 seconds around midnight. All telemetry values are simulated; zones are explicit metadata, not inferred from GPS.",
+      "telemetry": [
+        {
+          "telemetry_id": 101,
+          "timestamp": "2026-12-23T18:31:00.000Z",
+          "latitude": 18.5601,
+          "longitude": 73.7901,
+          "altitude_m": 30.0,
+          "battery_pct": 95.0,
+          "heading_deg": 90.0,
+          "zone": "MAIN_GATE"
+        },
+        {
+          "telemetry_id": 102,
+          "timestamp": "2026-12-23T18:31:15.000Z",
+          "latitude": 18.5601,
+          "longitude": 73.7901,
+          "altitude_m": 30.0,
+          "battery_pct": 94.8,
+          "heading_deg": 90.0,
+          "zone": "MAIN_GATE"
+        },
+        {
+          "telemetry_id": 103,
+          "timestamp": "2026-12-23T18:31:30.000Z",
+          "latitude": 18.5601,
+          "longitude": 73.7901,
+          "altitude_m": 30.0,
+          "battery_pct": 94.6,
+          "heading_deg": 90.0,
+          "zone": "MAIN_GATE"
+        },
+        {
+          "telemetry_id": 104,
+          "timestamp": "2026-12-23T18:31:45.000Z",
+          "latitude": 18.5601,
+          "longitude": 73.7901,
+          "altitude_m": 30.0,
+          "battery_pct": 94.4,
+          "heading_deg": 90.0,
+          "zone": "MAIN_GATE"
+        },
+        {
+          "telemetry_id": 105,
+          "timestamp": "2026-12-23T18:32:00.000Z",
+          "latitude": 18.5601,
+          "longitude": 73.7901,
+          "altitude_m": 30.0,
+          "battery_pct": 94.2,
+          "heading_deg": 90.0,
+          "zone": "MAIN_GATE"
+        },
+        {
+          "telemetry_id": 106,
+          "timestamp": "2026-12-23T18:32:15.000Z",
+          "latitude": 18.5601,
+          "longitude": 73.7901,
+          "altitude_m": 30.0,
+          "battery_pct": 94.0,
+          "heading_deg": 90.0,
+          "zone": "MAIN_GATE"
+        },
+        {
+          "telemetry_id": 107,
+          "timestamp": "2026-12-23T18:32:30.000Z",
+          "latitude": 18.5601,
+          "longitude": 73.7901,
+          "altitude_m": 30.0,
+          "battery_pct": 93.8,
+          "heading_deg": 90.0,
+          "zone": "MAIN_GATE"
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": 1,
+          "timestamp": "2026-12-23T18:31:00.000Z",
+          "source": "PRESET",
+          "description": "Authorized blue truck T001 enters the camera view. Person wearing a gray jacket P001 enters the camera view. Person wearing a red jacket P002 enters the camera view.",
+          "detections": [
+            {
+              "object_id": "T001",
+              "object_type": "TRUCK",
+              "label": "Authorized blue truck",
+              "action": "ENTER",
+              "authorized": true
+            },
+            {
+              "object_id": "P001",
+              "object_type": "PERSON",
+              "label": "Person wearing a gray jacket",
+              "action": "ENTER",
+              "authorized": null
+            },
+            {
+              "object_id": "P002",
+              "object_type": "PERSON",
+              "label": "Person wearing a red jacket",
+              "action": "ENTER",
+              "authorized": null
+            }
+          ]
+        },
+        {
+          "frame_id": 2,
+          "timestamp": "2026-12-23T18:31:15.000Z",
+          "source": "PRESET",
+          "description": "Authorized blue truck T001 leaves the camera view. Person wearing a gray jacket P001 leaves the camera view. Person wearing a red jacket P002 remains visible.",
+          "detections": [
+            {
+              "object_id": "T001",
+              "object_type": "TRUCK",
+              "label": "Authorized blue truck",
+              "action": "EXIT",
+              "authorized": true
+            },
+            {
+              "object_id": "P001",
+              "object_type": "PERSON",
+              "label": "Person wearing a gray jacket",
+              "action": "EXIT",
+              "authorized": null
+            },
+            {
+              "object_id": "P002",
+              "object_type": "PERSON",
+              "label": "Person wearing a red jacket",
+              "action": "PRESENT",
+              "authorized": null
+            }
+          ]
+        },
+        {
+          "frame_id": 3,
+          "timestamp": "2026-12-23T18:31:30.000Z",
+          "source": "PRESET",
+          "description": "Person wearing a red jacket P002 remains visible.",
+          "detections": [
+            {
+              "object_id": "P002",
+              "object_type": "PERSON",
+              "label": "Person wearing a red jacket",
+              "action": "PRESENT",
+              "authorized": null
+            }
+          ]
+        },
+        {
+          "frame_id": 4,
+          "timestamp": "2026-12-23T18:31:45.000Z",
+          "source": "PRESET",
+          "description": "Authorized blue truck T001 enters the camera view. Person wearing a red jacket P002 remains visible.",
+          "detections": [
+            {
+              "object_id": "T001",
+              "object_type": "TRUCK",
+              "label": "Authorized blue truck",
+              "action": "ENTER",
+              "authorized": true
+            },
+            {
+              "object_id": "P002",
+              "object_type": "PERSON",
+              "label": "Person wearing a red jacket",
+              "action": "PRESENT",
+              "authorized": null
+            }
+          ]
+        },
+        {
+          "frame_id": 5,
+          "timestamp": "2026-12-23T18:32:00.000Z",
+          "source": "PRESET",
+          "description": "Authorized blue truck T001 leaves the camera view. Person wearing a red jacket P002 remains visible.",
+          "detections": [
+            {
+              "object_id": "T001",
+              "object_type": "TRUCK",
+              "label": "Authorized blue truck",
+              "action": "EXIT",
+              "authorized": true
+            },
+            {
+              "object_id": "P002",
+              "object_type": "PERSON",
+              "label": "Person wearing a red jacket",
+              "action": "PRESENT",
+              "authorized": null
+            }
+          ]
+        },
+        {
+          "frame_id": 6,
+          "timestamp": "2026-12-23T18:32:15.000Z",
+          "source": "PRESET",
+          "description": "Person wearing a red jacket P002 remains visible.",
+          "detections": [
+            {
+              "object_id": "P002",
+              "object_type": "PERSON",
+              "label": "Person wearing a red jacket",
+              "action": "PRESENT",
+              "authorized": null
+            }
+          ]
+        },
+        {
+          "frame_id": 7,
+          "timestamp": "2026-12-23T18:32:30.000Z",
+          "source": "PRESET",
+          "description": "Person wearing a red jacket P002 leaves the camera view.",
+          "detections": [
+            {
+              "object_id": "P002",
+              "object_type": "PERSON",
+              "label": "Person wearing a red jacket",
+              "action": "EXIT",
+              "authorized": null
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "frame_count": 7,
+        "raw_detection_count": 13,
+        "event_count": 4,
+        "alert_count": 1,
+        "telemetry_warning_count": 0,
+        "confirmed_entries_by_object": {
+          "T001": 2,
+          "P001": 1,
+          "P002": 1
+        },
+        "unmatched_telemetry_frame_ids": [],
+        "alerts": [
+          {
+            "rule_id": "AFTER_HOURS_LOITERING",
+            "object_id": "P002",
+            "zone": "MAIN_GATE",
+            "severity": "HIGH",
+            "trigger_frame_id": 5,
+            "trigger_timestamp": "2026-12-23T18:32:00.000Z",
+            "evidence_frame_ids": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "frame_search_checks": [
+          {
+            "object_id": "T001",
+            "expected_frame_ids": [
+              1,
+              2,
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "industrial_perimeter_breach",
+      "name": "Industrial Perimeter Breach",
+      "description": "An after-hours patrol observes vehicles in restricted storage and at the main gate; the final truck observation intentionally has no fresh telemetry. All telemetry values are simulated; zones are explicit metadata, not inferred from GPS.",
+      "telemetry": [
+        {
+          "telemetry_id": 101,
+          "timestamp": "2026-12-24T17:40:00.000Z",
+          "latitude": 18.5612,
+          "longitude": 73.7913,
+          "altitude_m": 30.0,
+          "battery_pct": 95.0,
+          "heading_deg": 90.0,
+          "zone": "RESTRICTED_STORAGE"
+        },
+        {
+          "telemetry_id": 102,
+          "timestamp": "2026-12-24T17:40:15.000Z",
+          "latitude": 18.5612,
+          "longitude": 73.7913,
+          "altitude_m": 30.0,
+          "battery_pct": 94.8,
+          "heading_deg": 90.0,
+          "zone": "RESTRICTED_STORAGE"
+        },
+        {
+          "telemetry_id": 103,
+          "timestamp": "2026-12-24T17:40:30.000Z",
+          "latitude": 18.5612,
+          "longitude": 73.7913,
+          "altitude_m": 30.0,
+          "battery_pct": 94.6,
+          "heading_deg": 90.0,
+          "zone": "RESTRICTED_STORAGE"
+        },
+        {
+          "telemetry_id": 104,
+          "timestamp": "2026-12-24T17:40:45.000Z",
+          "latitude": 18.5601,
+          "longitude": 73.7901,
+          "altitude_m": 30.0,
+          "battery_pct": 94.4,
+          "heading_deg": 90.0,
+          "zone": "MAIN_GATE"
+        },
+        {
+          "telemetry_id": 105,
+          "timestamp": "2026-12-24T17:41:00.000Z",
+          "latitude": 18.5601,
+          "longitude": 73.7901,
+          "altitude_m": 30.0,
+          "battery_pct": 94.2,
+          "heading_deg": 90.0,
+          "zone": "MAIN_GATE"
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": 1,
+          "timestamp": "2026-12-24T17:40:00.000Z",
+          "source": "PRESET",
+          "description": "Unauthorized white truck T003 enters the camera view. Authorized silver car C001 enters the camera view. Black car with unknown authorization C002 enters the camera view.",
+          "detections": [
+            {
+              "object_id": "T003",
+              "object_type": "TRUCK",
+              "label": "Unauthorized white truck",
+              "action": "ENTER",
+              "authorized": false
+            },
+            {
+              "object_id": "C001",
+              "object_type": "CAR",
+              "label": "Authorized silver car",
+              "action": "ENTER",
+              "authorized": true
+            },
+            {
+              "object_id": "C002",
+              "object_type": "CAR",
+              "label": "Black car with unknown authorization",
+              "action": "ENTER",
+              "authorized": null
+            }
+          ]
+        },
+        {
+          "frame_id": 2,
+          "timestamp": "2026-12-24T17:40:15.000Z",
+          "source": "PRESET",
+          "description": "Unauthorized white truck T003 remains visible. Authorized silver car C001 remains visible. Black car with unknown authorization C002 remains visible.",
+          "detections": [
+            {
+              "object_id": "T003",
+              "object_type": "TRUCK",
+              "label": "Unauthorized white truck",
+              "action": "PRESENT",
+              "authorized": false
+            },
+            {
+              "object_id": "C001",
+              "object_type": "CAR",
+              "label": "Authorized silver car",
+              "action": "PRESENT",
+              "authorized": true
+            },
+            {
+              "object_id": "C002",
+              "object_type": "CAR",
+              "label": "Black car with unknown authorization",
+              "action": "PRESENT",
+              "authorized": null
+            }
+          ]
+        },
+        {
+          "frame_id": 3,
+          "timestamp": "2026-12-24T17:40:30.000Z",
+          "source": "PRESET",
+          "description": "Unauthorized white truck T003 leaves the camera view. Authorized silver car C001 leaves the camera view. Black car with unknown authorization C002 leaves the camera view.",
+          "detections": [
+            {
+              "object_id": "T003",
+              "object_type": "TRUCK",
+              "label": "Unauthorized white truck",
+              "action": "EXIT",
+              "authorized": false
+            },
+            {
+              "object_id": "C001",
+              "object_type": "CAR",
+              "label": "Authorized silver car",
+              "action": "EXIT",
+              "authorized": true
+            },
+            {
+              "object_id": "C002",
+              "object_type": "CAR",
+              "label": "Black car with unknown authorization",
+              "action": "EXIT",
+              "authorized": null
+            }
+          ]
+        },
+        {
+          "frame_id": 4,
+          "timestamp": "2026-12-24T17:40:45.000Z",
+          "source": "PRESET",
+          "description": "Unauthorized green truck T004 enters the camera view.",
+          "detections": [
+            {
+              "object_id": "T004",
+              "object_type": "TRUCK",
+              "label": "Unauthorized green truck",
+              "action": "ENTER",
+              "authorized": false
+            }
+          ]
+        },
+        {
+          "frame_id": 5,
+          "timestamp": "2026-12-24T17:41:00.000Z",
+          "source": "PRESET",
+          "description": "Unauthorized green truck T004 leaves the camera view.",
+          "detections": [
+            {
+              "object_id": "T004",
+              "object_type": "TRUCK",
+              "label": "Unauthorized green truck",
+              "action": "EXIT",
+              "authorized": false
+            }
+          ]
+        },
+        {
+          "frame_id": 6,
+          "timestamp": "2026-12-24T17:41:15.000Z",
+          "source": "PRESET",
+          "description": "Unauthorized orange truck T005 enters the camera view.",
+          "detections": [
+            {
+              "object_id": "T005",
+              "object_type": "TRUCK",
+              "label": "Unauthorized orange truck",
+              "action": "ENTER",
+              "authorized": false
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "frame_count": 6,
+        "raw_detection_count": 12,
+        "event_count": 5,
+        "alert_count": 1,
+        "telemetry_warning_count": 1,
+        "confirmed_entries_by_object": {
+          "T003": 1,
+          "C001": 1,
+          "C002": 1,
+          "T004": 1,
+          "T005": 1
+        },
+        "unmatched_telemetry_frame_ids": [
+          6
+        ],
+        "alerts": [
+          {
+            "rule_id": "UNAUTHORIZED_RESTRICTED_AFTER_HOURS",
+            "object_id": "T003",
+            "zone": "RESTRICTED_STORAGE",
+            "severity": "HIGH",
+            "trigger_frame_id": 1,
+            "trigger_timestamp": "2026-12-24T17:40:00.000Z",
+            "evidence_frame_ids": [
+              1
+            ]
+          }
+        ],
+        "frame_search_checks": [
+          {
+            "object_id": "T003",
+            "expected_frame_ids": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
